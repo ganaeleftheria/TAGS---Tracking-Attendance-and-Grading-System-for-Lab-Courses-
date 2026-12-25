@@ -1,0 +1,130 @@
+@import url("/tags/tags/theme.css");
+
+
+/*body{
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height:100vh;
+}
+
+#header{
+  width: 100%;
+  padding: 15px 0;
+  text-align: left;
+}
+
+#header-content{
+  display: flex;
+  align-items: center;
+  justify-content: center;  
+  gap: 30px;
+}
+
+.logo{
+  height: 80px;
+  margin-left: 18px;
+  margin-bottom: 0;
+  margin-top: 0;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.app-title{
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 500; 
+  color: white; 
+  text-align: center;
+  position: static;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.menu{
+  width: 100%;
+  margin-top: 0;
+  display: flex; 
+  justify-content: center;       
+  flex-direction: row;
+  align-items: center; 
+  z-index: 2;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: row; 
+    gap: 15px; 
+    padding: 10px; 
+    background-color: lightgray;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    justify-content: center;
+    width: auto; 
+}
+
+.sidebar a {
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 5px 8px;
+  position: relative;
+}
+    
+.sidebar a:hover {
+  color: black;
+  background-color: #f0f0f0; 
+  border-radius: 3px;
+}
+
+.dropdown{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  padding: 8px 0;
+  margin: 0;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  display: none;
+  min-width: 220px;
+}
+
+.dropdown ul{
+  margin: 0;
+  padding: 0 0 0 10px;  
+  list-style: none;
+}
+
+.dropdown li{
+  margin: 0;
+  padding: 0;
+}
+
+
+.dropdown li a{
+  display: block;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+/* ΕΜΦΑΝΙΣΗ ΜΟΝΟ ΣΤΟ ΕΥΡΕΣΗ ΦΟΙΤΗΤΩΝ 
+.has-dropdown{
+  position: relative;
+  display: inline-block;   
+
+}
+
+.has-dropdown:hover .dropdown{
+  display: block;
+}
+
+.fa{
+  float: right;
+  margin-left: 10px;
+  padding: 3px;
+}
+
+#main{
+  color: white;
+}*/

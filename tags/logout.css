@@ -1,0 +1,68 @@
+@import url("/tags/tags/theme.css");
+
+/*body{
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.page-title4{
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: black;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+
+.confirmation-container{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: lightgray;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.11);
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+    z-index: 9999;
+}
+
+button{
+    padding: 0.6rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0,3s;
+}
+
+.yes{
+    background-color: whitesmoke;
+    color: black;
+}
+
+.yes:hover{
+    background-color: #112F36;
+    color: white;
+}
+
+.no{
+    background-color: whitesmoke;
+    color: black;
+}
+
+.no:hover{
+    background-color: #112F36;
+    color: white;
+}
+
+.fade-out{
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.3s ease;
+}*/

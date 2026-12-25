@@ -1,0 +1,506 @@
+/* =========================================
+Works with Bootstrap 5
+========================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+:root{ 
+  --bg: #edf3fb;                
+  --surface: #ffffff;           
+  --surface-2: #f8fbff; 
+  --text: #1f2937; 
+  --muted: #6b7280; 
+
+  --brand: #5a7fa3;             
+  --brand-2: #466987; 
+
+  --border: rgba(30,58,138,.15); 
+  --shadow-sm: 0 .25rem .5rem rgba(0,0,0,.08); 
+  --shadow: 0 1rem 2.5rem rgba(0,0,0,.15); 
+
+  --radius: 16px; 
+  --radius-sm: 12px; 
+}
+
+
+/* ---------- Page base ---------- */
+html, body { height: 100%; }
+body{
+  margin: 0;
+  padding: 0;
+  background-color: #F4F6F9; 
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+#header{
+  width: 100%;
+  background: linear-gradient(90deg, lightsteelblue);
+  padding: 8px 0;             
+  display: flex;
+  align-items: center;
+}
+
+#header-content{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  margin-left: 20px;
+}
+
+.menu { 
+  display: flex;
+  justify-content: center;
+  padding: 12px 12px;
+}
+
+.sidebar{
+  display: flex ;
+  flex-direction: row ;
+  align-items: center;
+  gap: 8px ;
+  padding: 10px 12px ;
+  background: lightsteelblue;
+  border: 1px solid rgba(17,24,39,.12) ;
+  border-radius: 14px ;
+  box-shadow: 0 .125rem .25rem rgba(0,0,0,.10) ;
+  width: min(980px, 100%);
+  justify-content: center;
+}
+
+.sidebar ul, .sidebar li{
+  list-style: none ;
+  margin: 0 ;
+  padding: 0 ;
+}
+
+.sidebar a{
+  display: inline-flex;
+  align-items: center ;
+  text-decoration: none ;
+  font-weight: 650 ;
+  padding: 9px 12px ;
+  border-radius: 10px ;
+  color: #111827 ;
+}
+
+.sidebar a:hover{
+  background: rgba(13,110,253,.10) ;
+}
+
+/* dropdown */
+.has-dropdown{
+  position: relative;
+}
+
+.dropdown{
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 260px;
+  background: #fff;
+  border: 1px solid rgba(17,24,39,.12);
+  border-radius: 14px;
+  box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.12);
+  padding: 8px 0;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity .12s ease, transform .12s ease, visibility .12s ease;
+}
+
+.has-dropdown:hover .dropdown,
+.has-dropdown:focus-within .dropdown{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.dropdown::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 8px;
+}
+
+
+.app-title{
+  font-size: 16px;     
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-align:left;
+  height: 80px;
+  margin-left: 10px;
+  color: black;
+  white-space: nowrap; 
+}
+
+.logo{
+  height: 80px;
+  margin-left: 10px;
+}
+
+
+/* ---------- Common headings inside app content ---------- */
+#main h1, #main h2, #main h3,
+.content h1, .content h2, .content h3,
+.import-box h1, .import-box h2, .import-box h3,
+.container h1, .container h2, .container h3,
+.container2 h1, .container2 h2, .container2 h3,
+.confirmation-container h1{
+  color: var(--text);
+  font-weight: 650;
+  letter-spacing: .2px;
+}
+
+#main h1, .content h1, .import-box h1 { font-size: 2rem; margin: 0 0 10px; }
+#main h2, .content h2, .import-box h2 { font-size: 1rem; font-weight: 500; color: var(--muted); margin: 0; }
+#main h3, .content h3, .import-box h3 { font-size: 1.1rem; margin: 0 0 10px; }
+
+/* ---------- Common content width (helps pages not feel empty) ---------- */
+.content{
+  width: min(1200px, 100%);
+  margin: 22px auto 120px;
+  padding: 0 16px;
+}
+
+#main{
+  width: min(1200px, 100%);
+  margin: 22px auto 120px;
+  padding: 0 16px;
+}
+
+/* ---------- Cards (Search / Import / Results) ---------- */
+#main .card,
+.content .card,
+.import-box .card,
+.container .card,
+.container2 .card{
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* Remove “demo” effects (rotateY) by overriding safely */
+#main .card:hover,
+.content .card:hover,
+.import-box .card:hover,
+.container .card:hover,
+.container2 .card:hover{
+  transform: none ;
+  box-shadow: var(--shadow);
+}
+
+#main .card-header,
+.content .card-header,
+.import-box .card-header{
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(11,58,74,.06), rgba(11,58,74,0));
+}
+
+#main .card-body,
+.content .card-body,
+.import-box .card-body{
+  padding: 18px 20px;
+}
+
+/* ---------- Forms ---------- */
+.form-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 768px){
+  .form-grid{ grid-template-columns: 1fr; }
+}
+
+.form-group label{
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+#main .form-control,
+.content .form-control,
+.import-box .form-control,
+.container .form-control,
+.container2 .form-control{
+  border-radius: 12px;
+  border: 1px solid rgba(17,24,39,.18);
+  padding: 10px 12px;
+  box-shadow: none;
+}
+
+#main .form-control:focus,
+.content .form-control:focus,
+.import-box .form-control:focus,
+.container .form-control:focus,
+.container2 .form-control:focus{
+  border-color: rgba(13,110,253,.55);
+  box-shadow: 0 0 0 .25rem rgba(13,110,253,.12);
+}
+
+/* ---------- Buttons ---------- */
+#main .btn,
+.content .btn,
+.import-box .btn,
+.container .btn,
+.container2 .btn,
+.confirmation-container button{
+  border-radius: 12px;
+  font-weight: 650;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+#main .btn,
+.content .btn,
+.import-box .btn,
+.container .btn,
+.container2 .btn{
+  background: #0d6efd;
+  border: 1px solid rgba(13,110,253,.35);
+  color: #fff;
+  padding: 10px 14px;
+}
+
+#main .btn:hover,
+.content .btn:hover,
+.import-box .btn:hover,
+.container .btn:hover,
+.container2 .btn:hover{
+  transform: none;
+  filter: brightness(0.97);
+}
+
+/* ---------- Tables (Results) ---------- */
+#main .table,
+.content .table,
+.container .table,
+.container2 .table{
+  background: var(--surface);
+  border-color: rgba(17,24,39,.12);
+}
+
+#main .table thead th,
+.content .table thead th,
+.container .table thead th,
+.container2 .table thead th{
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(17,24,39,.12);
+}
+
+#main .table tbody tr:hover,
+.content .table tbody tr:hover,
+.container .table tbody tr:hover,
+.container2 .table tbody tr:hover{
+  background: rgba(13,110,253,.05);
+}
+
+
+#main td, #main th,
+.content td, .content th,
+.container td, .container th,
+.container2 td, .container2 th{
+  border-color: rgba(17,24,39,.12);
+}
+
+/* ---------- IMPORT pages wrapper fix ----------*/
+.import-box, #import-box{
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 0 16px;
+  background-color: rgba(13,110,253,.08); 
+}
+
+/* input-group spacing */
+#import-box .input-group,
+.import-box .input-group{
+  gap: 14px;
+}
+
+/* file input button look (browser-dependent but improved) */
+input[type="file"].form-control{
+  padding: 8px 12px;
+}
+
+/* ---------- SEARCH page containers ----------*/
+.container, .container2{
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- CHARTS page ---------- */
+.charts-container{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  justify-content: center;
+  align-items: start;
+}
+
+@media (max-width: 992px){
+  .charts-container{ grid-template-columns: 1fr; }
+}
+
+.chart-box{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.chart-box h3{
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--text);
+}
+
+canvas{
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Filters on charts page */
+.filter-form{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  background: rgba(13,110,253,.08);
+  border: 1px solid rgba(13,110,253,.15);
+  border-radius: var(--radius);
+  padding: 14px;
+  width: min(720px, 100%);
+}
+
+.filter-form form{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  align-items: end;
+}
+
+@media (max-width: 768px){
+  .filter-form{ grid-template-columns: 1fr; }
+}
+
+.filter-form label{
+  display: flex;
+  flex-direction: column;
+  font-weight: 650;
+  color: var(--text);
+  font-size: .92rem;
+  gap: 6px;
+}
+
+.filter-form select{
+  border: 1px solid rgba(17,24,39,.18);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+
+/* Checkbox block */
+.checkbox{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(13,110,253,.06);
+  border: 1px solid rgba(13,110,253,.12);
+}
+
+.checkbox input[type="checkbox"]{
+  width: 18px;
+  height: 18px;
+  accent-color: #0d6efd;
+}
+
+/* ---------- LOGOUT confirmation ---------- */
+.confirmation-container{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: lightsteelblue;
+  padding: 22px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  width: min(380px, 92%);
+  z-index: 9999;
+  border: 1px solid var(--border);
+}
+
+.page-title4{
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0 0 16px;
+  color: var(--text);
+}
+
+/* logout buttons */
+.confirmation-container .yes,
+.confirmation-container .no{
+  background: #f8fafc;
+  border: 1px solid rgba(17,24,39,.15);
+  color: var(--text);
+  padding: 10px 16px;
+  margin: 0 6px;
+}
+
+.confirmation-container .yes:hover,
+.confirmation-container .no:hover{
+  background: var(--brand);
+  border-color: rgba(11,58,74,.35);
+  color: #fff;
+  box-shadow: 0 .5rem 1rem rgba(11,58,74,.18);
+}
+
+/* ===== Charts ===== */
+
+.charts-container{
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.chart-box{
+  padding: 12px;
+  height: 320px;              
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.chart-box h3{
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.chart-box canvas{
+  width: 100%;
+  height: 240px;              
+  max-height: 240px;
+}
